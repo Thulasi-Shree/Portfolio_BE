@@ -6,19 +6,22 @@ const app = express();
 
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "https://portfolio-fe-ten-gilt.vercel.app/" 
-    ],
+    origin: "*",
     methods: ["GET", "POST", "OPTIONS"],
-    allowedHeaders: ["Content-Type"]
+    allowedHeaders: ["Content-Type", "Authorization"]
   })
 );
 
-app.options("*", cors());
+app.options("*", (req, res) => {
+  res.sendStatus(200);
+});
 
 app.use(express.json());
 
 app.use("/api/contact", contactRoutes);
+
+app.get("/", (req, res) => {
+  res.send("Backend is running");
+});
 
 export default app;
